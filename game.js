@@ -131,17 +131,24 @@ function animate() {
 
   ballVel.multiplyScalar(0.99);
 
-  if (ball.position.x > 39 || ball.position.x < -39)
-    ballVel.x *= -1;
+  if (
+  ball.position.z < -24 &&
+  Math.abs(ball.position.x) < 6
+) {
+  blueScore++;
+  updateScore();
+  resetBall();
+}
 
-  if (ball.position.z > 24 || ball.position.z < -24)
-    ballVel.z *= -1;
+if (
+  ball.position.z > 24 &&
+  Math.abs(ball.position.x) < 6
+) {
+  redScore++;
+  updateScore();
+  resetBall();
+}
 
-  if (ball.position.z < -25) {
-    blueScore++;
-    updateScore();
-    resetBall();
-  }
 
   if (ball.position.z > 25) {
     redScore++;
