@@ -73,9 +73,16 @@ window.addEventListener("keyup", e => {
   keys[e.key.toLowerCase()] = false;
 });
 
-function resetBall() {
-  ball.position.set(0, 1.5, 0);
+ function resetBall() {
+  ball.position.set(
+    car.position.x,
+    1.5,
+    car.position.z - 8
+  );
+
   ballVel.set(0, 0, 0);
+}
+
 }
 
 function updateScore() {
