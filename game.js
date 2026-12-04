@@ -20,12 +20,24 @@ scene.add(light);
 
 scene.add(new THREE.AmbientLight(0xffffff, 1));
 
-const arena = new THREE.Mesh(
-  new THREE.BoxGeometry(80, 1, 50),
-  new THREE.MeshLambertMaterial({ color: 0x228B22 })
+// BLUE GOAL
+const blueGoal = new THREE.Mesh(
+  new THREE.BoxGeometry(12, 6, 1),
+  new THREE.MeshLambertMaterial({ color: 0x0000ff })
 );
-arena.position.y = -0.5;
-scene.add(arena);
+
+blueGoal.position.set(0, 3, -25);
+scene.add(blueGoal);
+
+// RED GOAL
+const redGoal = new THREE.Mesh(
+  new THREE.BoxGeometry(12, 6, 1),
+  new THREE.MeshLambertMaterial({ color: 0xff0000 })
+);
+
+redGoal.position.set(0, 3, 25);
+scene.add(redGoal);
+
 
 const car = new THREE.Mesh(
   new THREE.BoxGeometry(3, 1.2, 5),
